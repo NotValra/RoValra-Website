@@ -41,18 +41,12 @@
     flex-shrink: 0;
     height: 34px;
     padding: 0 14px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-pill);
-    background: transparent;
     color: var(--text-2);
     font-size: 14px;
-    cursor: pointer;
-    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .chip:hover {
     color: var(--text);
-    border-color: var(--line-strong);
 }
 
 .chip[aria-pressed="true"] {

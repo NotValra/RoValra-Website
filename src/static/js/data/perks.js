@@ -2,20 +2,14 @@ import { LINKS } from '../core/config.js';
 
 export const PERKS = [
     {
-        layout: 'hero',
-        title: 'Free forever',
-        text: 'Every non-cosmetic feature is free, and will remain free.',
-    },
-    {
-        layout: 'wide',
         title: 'Open source',
         text: 'The full source code is available on GitHub for anyone to review or contribute to.',
         visual: { type: 'link', href: LINKS.github, label: 'View on GitHub' },
     },
     {
         title: 'Compatible',
-        text: 'Officially supported alongside:',
-        visual: { type: 'tags', items: ['RoPro', 'RoSeal', 'RoQoL'] },
+        text: 'Officially supported alongside other extensions.',
+        visual: { type: 'tags', items: ['RoPro', 'RoQoL'] },
     },
     {
         title: 'Fully configurable',

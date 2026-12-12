@@ -1,4 +1,4 @@
-import { escapeHtml } from '../core/dom.js';
+import { renderCreators } from './creators.js';
 
 const CONTRIBUTORS_URL = 'https://api.github.com/repos/NotValra/RoValra/contributors?per_page=100';
 
@@ -9,27 +9,21 @@ async function fetchContributors() {
     return data.filter((c) => c.type === 'User');
 }
 
-function renderContributor(c) {
-    const label = `${c.login} · ${c.contributions} contribution${c.contributions === 1 ? '' : 's'}`;
-    return `
-        <li class="contributor">
-            <a href="${escapeHtml(c.html_url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(label)}" aria-label="${escapeHtml(label)}">
-                <img src="${escapeHtml(`${c.avatar_url}&s=96`)}" alt="" width="48" height="48" loading="lazy" decoding="async">
-            </a>
-        </li>`;
-}
-
 export async function loadContributors(root) {
     if (!root) return;
-    const section = root.closest('section');
+    const block = root.closest('[data-contributors-block]');
     try {
         const contributors = await fetchContributors();
         if (!contributors.length) throw new Error('No contributors');
-        root.innerHTML = contributors.map(renderContributor).join('');
-        const count = section?.querySelector('[data-contributor-count]');
+        renderCreators(root, contributors.map((c) => ({
+            name: c.login,
+            href: c.html_url,
+            avatar: `${c.avatar_url}&s=80`,
+        })));
+        const count = block?.querySelector('[data-contributor-count]');
         if (count) count.textContent = contributors.length;
     } catch (error) {
-        if (section) section.hidden = true;
+        if (block) block.hidden = true;
         throw error;
     }
 }

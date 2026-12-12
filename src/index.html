@@ -154,9 +154,9 @@
                 <div class="creators__marquee" data-creators></div>
             </div>
 
-            <div class="creators reveal">
-                <p class="creators__title">Projects powered by RoValra services</p>
-                <div class="creators__marquee creators__marquee--reverse" data-powered></div>
+            <div class="creators reveal" data-contributors-block>
+                <p class="creators__title">Built by <span data-contributor-count>many</span> contributors on <a href="https://github.com/NotValra/RoValra" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+                <div class="creators__marquee creators__marquee--reverse" data-contributors></div>
             </div>
         </section>
 
@@ -205,13 +205,15 @@
             </div>
         </section>
 
-        <section class="section" id="contributors">
+        <section class="section" id="powered">
             <div class="container">
                 <div class="section-head reveal">
-                    <h2>Built by the <span class="accent">community</span></h2>
-                    <p>RoValra is open source. <span data-contributor-count>many</span> people have contributed on <a href="https://github.com/NotValra/RoValra" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+                    <h2>Powered by <span class="accent">RoValra</span></h2>
+                    <p>Projects built on top of RoValra services.</p>
                 </div>
-                <ul class="contributors reveal" data-contributors></ul>
+                <div class="creators creators--section reveal">
+                    <div class="creators__marquee" data-powered></div>
+                </div>
             </div>
         </section>
 

@@ -16,7 +16,7 @@ const VISUALS = {
             ${escapeHtml(v.label)} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
         </a>`,
     tags: (v) => `
-        <ul class="perk__tags">${v.items.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`,
+        <ul class="perk__tags">${v.items.map((item) => `<li><i class="fa-solid fa-check" aria-hidden="true"></i>${escapeHtml(item)}</li>`).join('')}</ul>`,
     toggles: (v) => `
         <ul class="perk__toggles" aria-hidden="true">${v.items.map((item, i) => {
             const { label, robux } = typeof item === 'string' ? { label: item } : item;
@@ -42,40 +42,8 @@ function robuxBalance(amount) {
         </span>`;
 }
 
-function trackPointer(root) {
-    let frame = 0;
-    let last = null;
-
-    const update = () => {
-        frame = 0;
-        root.querySelectorAll('.perk').forEach((card) => {
-            const rect = card.getBoundingClientRect();
-            const x = last.clientX - rect.left;
-            const y = last.clientY - rect.top;
-            const clamp = (n) => Math.max(-1, Math.min(1, n));
-            card.style.setProperty('--mx', `${x}px`);
-            card.style.setProperty('--my', `${y}px`);
-            card.style.setProperty('--dx', clamp((x / rect.width) * 2 - 1).toFixed(3));
-            card.style.setProperty('--dy', clamp((y / rect.height) * 2 - 1).toFixed(3));
-        });
-    };
-
-    root.addEventListener('pointermove', (event) => {
-        last = event;
-        frame ||= requestAnimationFrame(update);
-    });
-
-    root.addEventListener('pointerleave', () => {
-        root.querySelectorAll('.perk').forEach((card) => {
-            card.style.setProperty('--dx', '0');
-            card.style.setProperty('--dy', '0');
-        });
-    });
-}
-
 export function renderPerks(root, perks) {
     if (!root) return;
-    trackPointer(root);
     root.innerHTML = perks.map((perk, index) => {
         const visual = perk.visual ? VISUALS[perk.visual.type]?.(perk.visual) ?? '' : '';
         return `

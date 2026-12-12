@@ -1,3 +1,56 @@
+.btn,
+.perk__link,
+.chip {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    box-shadow: var(--glass-inset), 0 4px 30px rgba(0, 0, 0, 0.2);
+    color: var(--text);
+    cursor: pointer;
+    transition: transform 0.3s ease, color 0.2s ease;
+}
+
+.btn::before,
+.perk__link::before,
+.chip::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: inset 0 0 13.8px rgba(255, 255, 255, 0.28);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.btn:hover::before,
+.perk__link:hover::before,
+.chip:hover::before,
+.btn:focus-visible::before,
+.perk__link:focus-visible::before,
+.chip:focus-visible::before {
+    opacity: 1;
+}
+
+.btn:hover,
+.perk__link:hover {
+    color: var(--text);
+    transform: scale(1.04);
+}
+
+.btn:active,
+.perk__link:active,
+.chip:active {
+    transform: scale(0.98);
+}
+
 .btn {
     display: inline-flex;
     align-items: center;
@@ -5,34 +58,10 @@
     gap: 0.55rem;
     height: 44px;
     padding: 0 20px;
-    border: 1px solid transparent;
-    border-radius: var(--radius-pill);
     font-size: 15px;
     font-weight: 600;
     line-height: 1;
     white-space: nowrap;
-    cursor: pointer;
-    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-
-.btn:hover {
-    transform: translateY(-1px);
-}
-
-.btn:active {
-    transform: translateY(0) scale(0.98);
-}
-
-.btn--ghost {
-    background: var(--surface-2);
-    border-color: var(--line);
-    color: var(--text);
-}
-
-.btn--ghost:hover {
-    background: var(--surface-3);
-    border-color: var(--line-strong);
-    color: var(--text);
 }
 
 .btn--icon {
