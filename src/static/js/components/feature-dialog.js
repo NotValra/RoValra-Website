@@ -29,10 +29,6 @@ function ensureDialog() {
     return dialog;
 }
 
-function notice(kind, label, text) {
-    return `<div class="notice notice--${kind}"><strong>${label}:</strong>${inlineMarkdown(text)}</div>`;
-}
-
 export function openFeatureDialog(feature) {
     const el = ensureDialog();
 
@@ -48,8 +44,6 @@ export function openFeatureDialog(feature) {
     el.querySelector('.feature-dialog__body').innerHTML = [
         feature.description.length > 1 ? `<ul>${lines}</ul>` : `<p>${inlineMarkdown(feature.summary)}</p>`,
         options,
-        feature.beta ? notice('beta', 'Beta', feature.beta) : '',
-        feature.experimental ? notice('experimental', 'Experimental', feature.experimental) : '',
     ].join('');
 
     el.showModal();

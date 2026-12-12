@@ -38,8 +38,6 @@ function toFeature(key, setting, category) {
         description,
         summary: description[0] || '',
         options,
-        beta: setting.beta || null,
-        experimental: setting.experimental || null,
         category,
         searchText: [firstOf(setting.label), ...description].join(' ').toLowerCase(),
     };

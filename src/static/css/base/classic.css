@@ -48,14 +48,6 @@
     filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.25)) drop-shadow(0 0 24px rgba(232, 0, 0, 0.35));
 }
 
-:root[data-theme="classic"] .notice--beta {
-    box-shadow: inset 3px 0 0 #ffffff;
-}
-
-:root[data-theme="classic"] .notice--experimental {
-    box-shadow: inset 3px 0 0 #e80000;
-}
-
 .hero__wordmark[data-theme-toggle] {
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;

@@ -67,23 +67,3 @@
 .feature-dialog__body strong {
     color: var(--text);
 }
-
-.notice {
-    margin-top: 14px;
-    padding: 10px 14px;
-    border-radius: var(--radius-sm);
-    background: var(--surface-2);
-    font-size: 0.9rem;
-}
-
-.notice strong {
-    margin-right: 0.35rem;
-}
-
-.notice--beta {
-    box-shadow: inset 3px 0 0 #00FFFF;
-}
-
-.notice--experimental {
-    box-shadow: inset 3px 0 0 #FFD900;
-}
