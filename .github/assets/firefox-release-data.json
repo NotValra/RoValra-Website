@@ -1,6 +1,14 @@
 {
     "firefox_release_data": [
         {
+            "tag_name": "v2.7.7",
+            "firefox_release_date": null
+        },
+        {
+            "tag_name": "v2.7.6",
+            "firefox_release_date": null
+        },
+        {
             "tag_name": "v2.7.5",
             "firefox_release_date": null
         },
@@ -110,14 +118,6 @@
         },
         {
             "tag_name": "v2.6.4",
-            "firefox_release_date": null
-        },
-        {
-            "tag_name": "v2.6.3",
-            "firefox_release_date": null
-        },
-        {
-            "tag_name": "v2.6.2",
             "firefox_release_date": null
         }
     ]
