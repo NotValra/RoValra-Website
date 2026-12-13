@@ -10,10 +10,6 @@ export const LINKS = Object.freeze({
 
 export const ASSETS = Object.freeze({
     logo: '/static/img/logo-base.svg',
-    robloxText: '/static/img/roblox-logo-text.svg',
-    robloxIcon: '/static/img/roblox-o.svg',
-    installButton: '/static/img/install-button-icon.svg',
-    installButtonFirefox: '/static/img/install-button-firefox.svg',
 });
 
 export const MARKED_URL = 'https://cdn.jsdelivr.net/npm/marked@12.0.2/lib/marked.esm.js';

@@ -57,6 +57,8 @@
 
 .perk__price-value {
     font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-stretch: var(--display-stretch);
     font-size: clamp(4.5rem, 9vw, 7rem);
     line-height: 0.85;
     letter-spacing: -0.04em;
@@ -70,6 +72,8 @@
     padding-bottom: 0.5em;
     color: var(--text-3);
     font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-stretch: var(--display-stretch);
     font-size: clamp(1.1rem, 1.8vw, 1.4rem);
 }
 
@@ -192,8 +196,7 @@
 }
 
 .perk__robux-icon {
-    width: 16px;
-    height: 16px;
+    font-weight: 700;
     flex-shrink: 0;
 }
 

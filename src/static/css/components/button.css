@@ -81,6 +81,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 0.35em;
     width: 96px;
     height: 36px;
     border: 1px solid rgba(255, 255, 255, 0.03);
@@ -90,6 +91,13 @@
     -webkit-backdrop-filter: blur(3px);
     box-shadow: var(--glass-inset), 0 4px 30px rgba(0, 0, 0, 0.2);
     overflow: hidden;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-weight: 350;
+    font-stretch: 120%;
+    font-size: 14px;
+    line-height: 1;
+    white-space: nowrap;
     transition: transform 0.3s ease;
 }
 
@@ -104,14 +112,21 @@
     transition: opacity 0.3s ease;
 }
 
+.btn-install:hover {
+    color: var(--text);
+}
+
 .btn-install:hover::before {
     opacity: 1;
 }
 
-.btn-install img {
+.btn-install i,
+.btn-install span {
     position: relative;
-    width: 76%;
-    height: auto;
+}
+
+.btn-install i {
+    font-size: 0.95em;
 }
 
 .btn-install--lg {
@@ -124,8 +139,8 @@
     transform: scale(1.06);
 }
 
-.btn-install--lg img {
-    width: 166px;
+.btn-install--lg {
+    font-size: 32px;
 }
 
 .install-glow {

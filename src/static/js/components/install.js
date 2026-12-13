@@ -1,8 +1,8 @@
-import { ASSETS, LINKS } from '../core/config.js';
+import { LINKS } from '../core/config.js';
 
 const STORES = {
-    chrome: { name: 'Chrome', store: 'Chrome Web Store', href: LINKS.chromeStore, button: ASSETS.installButton, icon: 'fab fa-chrome' },
-    firefox: { name: 'Firefox', store: 'Firefox Add-ons', href: LINKS.firefoxStore, button: ASSETS.installButtonFirefox, icon: 'fab fa-firefox-browser' },
+    chrome: { name: 'Chrome', store: 'Chrome Web Store', href: LINKS.chromeStore, icon: 'fab fa-chrome' },
+    firefox: { name: 'Firefox', store: 'Firefox Add-ons', href: LINKS.firefoxStore, icon: 'fab fa-firefox-browser' },
 };
 
 export const isFirefox = () => /firefox|fxios/i.test(navigator.userAgent);
@@ -15,7 +15,7 @@ export function mountInstallButtons(root = document) {
     root.querySelectorAll('[data-install]').forEach((link) => {
         link.href = primary.href;
         link.setAttribute('aria-label', `Install RoValra from ${primary.store}`);
-        link.querySelector('img').src = primary.button;
+        link.querySelector('i').className = primary.icon;
     });
 
     root.querySelectorAll('[data-install-alt]').forEach((link) => {

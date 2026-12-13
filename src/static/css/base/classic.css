@@ -7,6 +7,8 @@
 
     --font-body: 'Comic Sans MS', 'Comic Sans', 'Comic Neue', cursive;
     --font-display: 'Comic Sans MS', 'Comic Sans', 'Comic Neue', cursive;
+    --display-stretch: 100%;
+    --display-weight: 700;
 }
 
 :root[data-theme="classic"] h1,
@@ -20,11 +22,6 @@
 :root[data-theme="classic"] .site-nav__logo img,
 :root[data-theme="classic"] .site-footer__logo img {
     content: url('/static/img/classic-logo-text.svg');
-}
-
-:root[data-theme="classic"] .hero__brand img {
-    content: url('/static/img/classic-roblox-logo.svg');
-    opacity: 1;
 }
 
 :root[data-theme="classic"] .site-nav__bar,

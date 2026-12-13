@@ -30,6 +30,8 @@
 
 .stat__value {
     font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-stretch: var(--display-stretch);
     font-size: clamp(1.25rem, 2.6vw, 1.6rem);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
