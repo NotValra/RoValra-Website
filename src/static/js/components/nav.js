@@ -31,7 +31,7 @@ function template() {
                 <li><a class="site-nav__link site-nav__link--icon" href="${LINKS.github}" ${external} title="GitHub"><i class="fab fa-github" aria-hidden="true"></i><span class="label">GitHub</span></a></li>
                 <li class="site-nav__install">
                     <a class="btn-install" href="${LINKS.chromeStore}" ${external} aria-label="Install RoValra" data-install>
-                        <i class="fab fa-chrome" aria-hidden="true"></i><span>Install</span>
+                        <img src="${ASSETS.installButton}" alt="" width="136" height="30">
                     </a>
                 </li>
             </ul>

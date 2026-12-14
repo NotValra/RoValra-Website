@@ -82,10 +82,14 @@
     margin-top: 1.25rem;
 }
 
+.hero__brand img {
+    width: min(170px, 34vw);
+    height: auto;
+    opacity: 0.85;
+}
+
 .hero__brand span {
     font-family: var(--font-display);
-    font-weight: var(--display-weight);
-    font-stretch: var(--display-stretch);
     font-size: clamp(1.4rem, 3vw, 2rem);
     letter-spacing: 0.05em;
     opacity: 0.95;
@@ -143,6 +147,10 @@
 
     .hero__logo {
         width: 640px;
+    }
+
+    .hero__brand img {
+        width: 200px;
     }
 
     .hero__brand span {

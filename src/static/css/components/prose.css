@@ -190,8 +190,7 @@
     background: var(--surface-2);
     color: var(--text);
     font-family: var(--font-display);
-    font-stretch: var(--display-stretch);
-    font-weight: var(--display-weight);
+    font-weight: 700;
 }
 
 .effective-date {

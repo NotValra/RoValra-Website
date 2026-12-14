@@ -1,3 +1,4 @@
+import { ASSETS } from '../core/config.js';
 import { escapeHtml } from '../core/dom.js';
 
 const external = 'target="_blank" rel="noopener noreferrer"';
@@ -22,7 +23,7 @@ function credit(c) {
     <p class="image-credit">
         <span>Images made by</span>
         <a href="${c.discord.href}" ${external}>${c.discord.name} <i class="fab fa-discord" aria-hidden="true"></i></a>
-        <a href="${c.roblox.href}" ${external}>${c.roblox.name} (Roblox)</a>
+        <a href="${c.roblox.href}" ${external}>${c.roblox.name} <img src="${ASSETS.robloxIcon}" alt="Roblox"></a>
         <a href="${c.x}" ${external} aria-label="dookwork on X"><i class="fab fa-x-twitter" aria-hidden="true"></i></a>
         <a href="${c.tiktok}" ${external} aria-label="dookwork on TikTok"><i class="fab fa-tiktok" aria-hidden="true"></i></a>
     </p>`;

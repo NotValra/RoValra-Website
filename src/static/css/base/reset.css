@@ -29,8 +29,7 @@ body {
 h1, h2, h3, h4 {
     margin: 0;
     font-family: var(--font-display);
-    font-stretch: var(--display-stretch);
-    font-weight: var(--display-weight);
+    font-weight: 700;
     line-height: 1.1;
 }
 

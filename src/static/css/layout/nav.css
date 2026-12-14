@@ -178,4 +178,10 @@
         width: 100%;
         min-width: 0;
     }
+
+    .site-nav__install .btn-install img {
+        width: 166px;
+        max-width: 100%;
+        height: auto;
+    }
 }
