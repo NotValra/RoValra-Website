@@ -6,10 +6,12 @@
     margin: clamp(20px, 3vh, 40px) auto 0;
     padding: 14px 12px;
     border-radius: var(--radius-xl);
-    background: var(--surface-1);
+    border: var(--container-border);
+    background: var(--container-bg);
     backdrop-filter: blur(15px);
     -webkit-backdrop-filter: blur(15px);
-    box-shadow: var(--glass-shadow);
+    box-shadow: var(--container-shadow);
+    cursor: default;
 }
 
 .stats .glow {

@@ -17,3 +17,4 @@ export const ASSETS = Object.freeze({
 });
 
 export const MARKED_URL = 'https://cdn.jsdelivr.net/npm/marked@12.0.2/lib/marked.esm.js';
+export const HLJS_BASE = 'https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.1/es';

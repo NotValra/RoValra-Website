@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="RoValra Geolocation API - Find out where a Roblox game server is located, built on hand-tracked Roblox server IP data.">
+    <meta name="theme-color" content="#030303">
+    <title>RoValra - Geolocation API</title>
+    <link rel="canonical" href="https://www.rovalra.com/geolocation/">
+
+    <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('rovalra-theme')==='classic')document.documentElement.dataset.theme='classic'}catch(e){}</script>
+
+    <link rel="preload" href="/static/fonts/builderExtended-bold-700_0.otf" as="font" type="font/otf" crossorigin>
+    <link rel="preload" href="/static/fonts/BuilderSans-Regular-400.otf" as="font" type="font/otf" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="/static/css/main.css">
+    <link rel="icon" href="/static/img/GILBERT.png">
+
+    <script type="module" src="/static/js/pages/api-docs.js"></script>
+</head>
+
+<body>
+    <main class="page">
+        <header class="page-head container">
+            <div class="glow"></div>
+            <h1>Geolocation <span class="accent">API</span></h1>
+            <p>Find out where your Roblox game's server is.</p>
+        </header>
+
+        <div class="container container--narrow">
+            <div class="doc">
+
+                <section class="doc-card reveal" id="overview">
+                    <header class="doc-card__head">
+                        <h2 class="doc-card__title"><i class="fas fa-globe" aria-hidden="true"></i>Overview</h2>
+                    </header>
+                    <div class="prose">
+                        <p>Give the API an IP address and it tells you where that IP is in the world.</p>
+                        <p>Other geolocation services often get Roblox servers wrong. We keep track of Roblox's IPs by hand, so the location you get is as accurate as possible.</p>
+                        <div class="endpoint">
+                            <span class="endpoint__method">GET</span>
+                            <code>https://apis.rovalra.com/v1/geolocation</code>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="doc-card reveal" id="rules">
+                    <header class="doc-card__head">
+                        <h2 class="doc-card__title"><i class="fas fa-scale-balanced" aria-hidden="true"></i>Rules</h2>
+                    </header>
+                    <div class="prose">
+                        <p>You're welcome to use this API in your games, as long as you:</p>
+                        <ul>
+                            <li>Follow and agree to the RoValra <a href="/tou/">Terms of Use</a>.</li>
+                            <li>Only request it <strong>once per server</strong>. A server's location never changes, so get it once when the server starts and reuse it.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="doc-card reveal" id="parameters">
+                    <header class="doc-card__head">
+                        <h2 class="doc-card__title"><i class="fas fa-sliders-h" aria-hidden="true"></i>Parameters</h2>
+                    </header>
+                    <div class="prose">
+                        <table class="api-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Required</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>ip</code></td>
+                                    <td>No</td>
+                                    <td>The IPv4 address to look up, for example <code>?ip=128.116.1.33</code>. If you leave it out, the API looks up whoever sent the request. From a Roblox game, that's your game's server.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="doc-card reveal" id="response">
+                    <header class="doc-card__head">
+                        <h2 class="doc-card__title"><i class="fas fa-code" aria-hidden="true"></i>Response</h2>
+                    </header>
+                    <div class="prose">
+                        <p>Here's what you get back for a Roblox server in Los Angeles:</p>
+<pre><code class="language-json">{
+  "ip_address": "128.116.1.33",
+  "location": {
+    "city": "Los Angeles",
+    "country_code": "US",
+    "country_name": "United States",
+    "latitude": 34.0522,
+    "longitude": -118.2437,
+    "region": "California"
+  },
+  "message": "A match was found in the Roblox IP range.",
+  "status": "success"
+}</code></pre>
+                        <table class="api-table">
+                            <thead>
+                                <tr>
+                                    <th>Field</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><code>ip_address</code></td><td>The IP address that was looked up.</td></tr>
+                                <tr><td><code>location.city</code></td><td>City name.</td></tr>
+                                <tr><td><code>location.region</code></td><td>State, province or region name.</td></tr>
+                                <tr><td><code>location.country_code</code></td><td>Two-letter country code.</td></tr>
+                                <tr><td><code>location.country_name</code></td><td>Full country name.</td></tr>
+                                <tr><td><code>location.latitude</code><br><code>location.longitude</code></td><td>Rough coordinates of the location.</td></tr>
+                                <tr><td><code>message</code></td><td>A short note on how the location was found.</td></tr>
+                                <tr><td><code>status</code></td><td><code>"success"</code> when a location was found.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="doc-card reveal" id="roblox">
+                    <header class="doc-card__head">
+                        <h2 class="doc-card__title"><i class="fas fa-gamepad" aria-hidden="true"></i>Using it in your game</h2>
+                    </header>
+                    <div class="prose">
+                        <p>Turn on <strong>Allow HTTP Requests</strong> in Game Settings, then put this in a <code>Script</code> in <code>ServerScriptService</code>. Since no <code>ip</code> is given, you get your server's location.</p>
+<pre><code class="language-lua">local HttpService = game:GetService("HttpService")
+
+local serverLocation = nil
+
+local ok, result = pcall(function()
+    local body = HttpService:GetAsync("https://apis.rovalra.com/v1/geolocation")
+    return HttpService:JSONDecode(body)
+end)
+
+if ok and result.status == "success" then
+    serverLocation = result.location
+end</code></pre>
+                        <p>After this runs, <code>serverLocation</code> holds the <code>location</code> fields from the response, like <code>serverLocation.city</code>. It stays <code>nil</code> if the request failed.</p>
+                        <h3>Testing in Roblox Studio</h3>
+                        <p>In Studio, your game isn't running on a Roblox server, so there's no real server location to find. Instead, requests from Studio always get this placeholder:</p>
+                        <table class="api-table">
+                            <tbody>
+                                <tr><td><code>ip_address</code></td><td><code>127.0.0.1</code></td></tr>
+                                <tr><td><code>location.city</code></td><td><code>Studio</code></td></tr>
+                                <tr><td><code>location.region</code></td><td><code>Roblox Studio</code></td></tr>
+                                <tr><td><code>location.country_code</code></td><td><code>RB</code></td></tr>
+                            </tbody>
+                        </table>
+                        <p>If your game needs to act differently in Studio, check for the <code>RB</code> country code.</p>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>

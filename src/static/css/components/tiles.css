@@ -111,9 +111,10 @@
     align-items: flex-start;
     width: 100%;
     padding: 22px 20px;
-    border: 0;
+    border: var(--container-border);
     border-radius: var(--radius-md);
-    background: var(--surface-1);
+    background: var(--container-bg);
+    box-shadow: var(--container-shadow);
     text-align: left;
     cursor: pointer;
     transition: background 0.2s ease, transform 0.2s ease;
@@ -122,7 +123,7 @@
 }
 
 .tile:hover {
-    background: var(--surface-2);
+    background: var(--container-bg-active);
     transform: translateY(-2px);
 }
 

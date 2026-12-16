@@ -2,11 +2,11 @@
     width: min(560px, calc(100% - 32px));
     max-height: min(80vh, 720px);
     padding: 0;
-    border: 1px solid var(--line);
+    border: var(--container-border);
     border-radius: var(--radius-xl);
     background: rgba(14, 14, 14, 0.96);
     color: var(--text);
-    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+    box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.05), 0 30px 80px rgba(0, 0, 0, 0.6);
 }
 
 .feature-dialog::backdrop {

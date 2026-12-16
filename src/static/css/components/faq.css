@@ -6,13 +6,17 @@
 }
 
 .faq__item {
+    border: var(--container-border);
     border-radius: var(--radius-md);
-    background: var(--surface-1);
+    background: var(--container-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    box-shadow: var(--container-shadow);
     transition: background 0.2s ease;
 }
 
 .faq__item[open] {
-    background: var(--surface-2);
+    background: var(--container-bg-active);
 }
 
 .faq__question {

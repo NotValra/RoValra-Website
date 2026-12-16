@@ -21,6 +21,11 @@
     --glass-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
     --glass-inset: inset 0 0 13.8px rgba(255, 255, 255, 0.11);
 
+    --container-bg: rgba(255, 255, 255, 0.035);
+    --container-bg-active: rgba(255, 255, 255, 0.05);
+    --container-border: 1px solid rgba(255, 255, 255, 0.03);
+    --container-shadow: inset 0 0 12px rgba(255, 255, 255, 0.05), 0 4px 30px rgba(0, 0, 0, 0.2);
+
     --font-body: 'BuilderSans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     --font-display: 'builderExtended-bold', 'BuilderSans', sans-serif;
 
