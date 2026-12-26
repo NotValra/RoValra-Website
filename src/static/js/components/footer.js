@@ -7,6 +7,7 @@ const FOOTER_LINKS = [
     { label: 'Changelogs', href: '/changelogs/' },
     { label: 'Privacy Policy', href: '/privacy/' },
     { label: 'Terms of Use', href: '/tou/' },
+    { label: 'Geolocation API', href: '/geolocation/'},
     { label: 'GitHub', href: LINKS.github, external: true },
     { label: 'Discord', href: LINKS.discord, external: true },
 ];
